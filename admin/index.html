@@ -1,78 +1,127 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hulajnoga Rush — Panel testowy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hulajnoga Rush Admin</title>
 <style>
-:root{color-scheme:dark;--bg:#090b16;--card:#151a2c;--line:#303957;--accent:#9b6cff;--text:#f4f2ff;--muted:#a9aec5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#25204b,#090b16 55%);font:16px Arial,sans-serif;color:var(--text);padding:24px}
-main{max-width:680px;margin:35px auto}.brand{color:#bda2ff;font-weight:bold;letter-spacing:2px}.card{background:#151a2cf2;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 20px 60px #0006}h1{font-size:clamp(27px,6vw,42px);margin:8px 0}p{color:var(--muted);line-height:1.5}label{display:block;margin:17px 0 7px;font-weight:bold}input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d1222;color:white;font:inherit}textarea{min-height:100px;resize:vertical}button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#8b5cf6,#5b8cff);color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:18px}button:disabled{opacity:.55;cursor:wait}.hidden{display:none}.status{padding:12px;border-radius:10px;background:#0d1222;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}.small{font-size:13px}.warning{border-left:3px solid #e8b44d;padding-left:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){body{padding:13px}.card{padding:18px}.row{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#10151f;color:white;font-family:Arial,sans-serif}
+main{max-width:650px;margin:30px auto;background:#1b2638;padding:25px;border-radius:18px}
+h1{color:#ffb02e}
+input,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #536078;border-radius:9px;background:#10151f;color:white}
+textarea{height:120px}
+button,a{display:inline-block;padding:13px 18px;margin:5px 5px 5px 0;border:0;border-radius:9px;background:#ffb02e;color:#17120a;font-weight:bold;text-decoration:none;cursor:pointer}
+.secondary{background:#34445f;color:white}
+.hidden{display:none}
+small{color:#bdc8da;line-height:1.5}
 </style>
 </head>
-<body><main>
-<div class="brand">KAC PEREQ • GAME TESTING</div>
-<h1>Hulajnoga Rush</h1><p>Panel publikowania wersji testowych</p>
-<section class="card" id="login">
-<h2>🔐 Dostęp administratora</h2>
-<label for="pass">Kod testowy</label><input id="pass" type="password" autocomplete="current-password" placeholder="Wpisz kod">
-<button id="loginBtn">Wejdź do panelu</button><div id="loginStatus" class="status hidden"></div>
+<body>
+<main>
+<h1>🛴 Hulajnoga Rush</h1>
+<h2>Panel administratora</h2>
+
+<section id="login">
+<p>Podaj kod dostępu:</p>
+<input id="password" type="password" placeholder="Kod panelu">
+<button onclick="login()">Zaloguj</button>
+<p id="error"></p>
 </section>
-<section class="card hidden" id="panel">
-<h2>📦 Opublikuj aktualizację</h2>
-<p class="warning small">Token GitHub wpisujesz tylko tutaj, w swojej przeglądarce. Nie zapisuj go w plikach strony ani nie wysyłaj nikomu. Użyj tokenu Fine-grained z dostępem Contents: Read and write tylko do repozytorium hulajnoga-rush. Po publikacji możesz go unieważnić.</p>
-<label for="token">GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
-<div class="row"><div><label for="version">Numer wersji</label><input id="version" placeholder="0.2.0-test" value="0.1.0-test"></div><div><label for="apk">Plik APK</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></div></div>
-<label for="notes">Opis aktualizacji</label><textarea id="notes" placeholder="Co nowego w tej wersji?"></textarea>
-<button id="publish">🚀 Opublikuj wersję testową</button>
-<div id="status" class="status" aria-live="polite">Gotowy do publikacji.</div>
+
+<section id="panel" class="hidden">
+<h3>📦 Nowa wersja testowa</h3>
+
+<label>Numer wersji</label>
+<input id="version" placeholder="np. 1.0.2">
+
+<label>Opis aktualizacji</label>
+<textarea id="notes" placeholder="Co nowego w grze?"></textarea>
+
+<label>Plik APK</label>
+<input id="apk" type="file" accept=".apk">
+
+<p id="fileInfo"></p>
+
+<button onclick="downloadJSON()">💾 Pobierz release.json</button>
+
+<a class="secondary"
+href="https://github.com/blackhawk6767/hulajnoga-rush/releases/new"
+target="_blank">Otwórz GitHub Releases</a>
+
+<button class="secondary" onclick="logout()">Wyloguj</button>
+
+<p><small>
+Po pobraniu release.json dodaj APK do GitHub Releases pod nazwą
+Hulajnoga-Rush.apk. Następnie podmień release.json w repozytorium.
+Panel nie potrzebuje tokenu.
+</small></p>
 </section>
-<p class="small">Hulajnoga Rush • Panel testowy</p>
 </main>
+
 <script>
-/* TEST ONLY: this is a casual front-end lock, not secure authentication.
-   Change this code before use. Anyone who can inspect this file can discover it. */
-const TEST_CODE = "USTAW_TUTAJ_NOWY_KOD";
-const OWNER = "blackhawk6767";
-const REPO = "hulajnoga-rush";
-const $ = id => document.getElementById(id);
-$("loginBtn").onclick=()=>{
-  const s=$("loginStatus");s.classList.remove("hidden");
-  if($("pass").value===TEST_CODE){$("login").classList.add("hidden");$("panel").classList.remove("hidden");}
-  else s.textContent="Nieprawidłowy kod.";
-};
-function setStatus(msg){$("status").textContent=msg;}
-async function api(path,token,options={}){
-  const res=await fetch("https://api.github.com"+path,{...options,headers:{
-    "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,
-    "X-GitHub-Api-Version":"2022-11-28",...(options.headers||{})
-  }});
-  if(!res.ok){let detail="";try{detail=(await res.json()).message||""}catch{}throw new Error("GitHub API "+res.status+" "+detail);}
-  return res.status===204?null:res.json();
+const CODE = "1234";
+
+function login(){
+ if(document.getElementById("password").value === CODE){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+ }else{
+  document.getElementById("error").textContent="Nieprawidłowy kod!";
+ }
 }
-$("publish").onclick=async()=>{
- const btn=$("publish"),token=$("token").value.trim(),version=$("version").value.trim(),file=$("apk").files[0],notes=$("notes").value.trim();
- if(!token||!version||!file){setStatus("Uzupełnij token, numer wersji i wybierz plik APK.");return;}
- if(!file.name.toLowerCase().endsWith(".apk")){setStatus("Wybierz plik z rozszerzeniem .apk.");return;}
- if(file.size>190*1024*1024){setStatus("Plik jest za duży dla tego prostego panelu (limit 190 MB).");return;}
- if(!/^[a-zA-Z0-9._-]+$/.test(version)){setStatus("Numer wersji może zawierać tylko litery, cyfry, kropki, myślniki i podkreślenia.");return;}
- btn.disabled=true;
- try{
-  setStatus("1/4 Przygotowuję wydanie GitHub…");
-  const tag="test-"+version;
-  const release=await api(`/repos/${OWNER}/${REPO}/releases`,token,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tag_name:tag,name:"Hulajnoga Rush "+version,body:notes||"Wersja testowa.",draft:false,prerelease:true})});
-  setStatus("2/4 Wysyłam APK…");
-  const uploadUrl=release.upload_url.split("{")[0]+"?name="+encodeURIComponent("Hulajnoga-Rush.apk");
-  const uploadRes=await fetch(uploadUrl,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/vnd.android.package-archive","Accept":"application/vnd.github+json"},body:file});
-  if(!uploadRes.ok){let d="";try{d=(await uploadRes.json()).message||""}catch{}throw new Error("Nie udało się wysłać APK: "+uploadRes.status+" "+d);}
-  setStatus("3/4 Aktualizuję informacje na stronie…");
-  const path="/repos/"+OWNER+"/"+REPO+"/contents/release.json";
-  let oldSha;try{const old=await api(path,token);oldSha=old.sha;}catch(e){if(!String(e.message).includes("404"))throw e;}
-  const data={version:version,notes:notes,downloadUrl:`https://github.com/${OWNER}/${REPO}/releases/download/${encodeURIComponent(tag)}/Hulajnoga-Rush.apk`,publishedAt:new Date().toISOString(),channel:"TEST"};
-  const body={message:"Publish test release "+version,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)+"\n"))),...(oldSha?{sha:oldSha}:{})};
-  await api(path,token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  setStatus("4/4 GOTOWE! Wersja "+version+" została opublikowana.\nStrona może potrzebować chwili na odświeżenie.\nWydanie: "+release.html_url);
- }catch(e){setStatus("BŁĄD: "+e.message+"\nJeśli wydanie zostało utworzone, ale przesyłanie APK nie powiodło się, sprawdź zakładkę Releases w repozytorium.");}
- finally{btn.disabled=false;}
-};
-</script></body></html>
+
+function logout(){
+ document.getElementById("panel").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+document.getElementById("apk").addEventListener("change",function(){
+ const f=this.files[0];
+ document.getElementById("fileInfo").textContent =
+ f ? "Wybrano: "+f.name+" ("+(f.size/1024/1024).toFixed(1)+" MB)" : "";
+});
+
+function downloadJSON(){
+ const version=document.getElementById("version").value.trim();
+ const notes=document.getElementById("notes").value.trim();
+ const file=document.getElementById("apk").files[0];
+
+ if(!version || !file){
+  alert("Wpisz wersję i wybierz plik APK!");
+  return;
+ }
+
+ if(!file.name.toLowerCase().endsWith(".apk")){
+  alert("Wybierz plik APK!");
+  return;
+ }
+
+ const data={
+  version:version,
+  notes:notes,
+  downloadUrl:"https://github.com/blackhawk6767/hulajnoga-rush/releases/latest/download/Hulajnoga-Rush.apk",
+  date:new Date().toISOString(),
+  test:true,
+  fileName:"Hulajnoga-Rush.apk"
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="release.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+
+ alert("Pobrano release.json! Teraz dodaj APK do GitHub Releases i podmień release.json w repozytorium.");
+}
+</script>
+</body>
+</html>
+```
