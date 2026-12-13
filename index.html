@@ -1,56 +1,306 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Oficjalna strona gry Hulajnoga Rush. Pobierz grę i sprawdzaj aktualizacje.">
-  <title>Hulajnoga Rush — oficjalna strona</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
+<meta name="description" content="Oficjalna strona gry Hulajnoga Rush.">
+<title>Hulajnoga Rush</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100b24;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #181032;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #a855f7;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 85px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.label {
+  color: #c084fc;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin: 20px 0;
+}
+
+h1 span {
+  color: #a855f7;
+}
+
+.description {
+  color: #c4b5fd;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.button {
+  display: inline-block;
+  padding: 17px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.primary {
+  background: #9333ea;
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #9333ea;
+  color: white;
+}
+
+.primary:active {
+  transform: scale(.97);
+}
+
+.game-card {
+  min-width: 250px;
+  height: 260px;
+  flex: 1;
+  max-width: 400px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #581c87, #1e1b4b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 100px;
+}
+
+.stats {
+  background: #181032;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 55px;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  font-size: 25px;
+  color: #c084fc;
+}
+
+.stats span {
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+section.content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 20px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card, .release {
+  background: #21163d;
+  border: 1px solid #39245c;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.card p, .release p {
+  color: #c4b5fd;
+  line-height: 1.6;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #181032;
+  color: #a78bfa;
+}
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero {
+    padding: 50px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .game-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 190px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+    min-height: 54px;
+  }
+
+  .stats {
+    gap: 25px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="./"><span class="brand-icon">HR</span><span>HULAJNOGA <b>RUSH</b></span></a>
-    <nav><a href="#funkcje">O grze</a><a href="#aktualizacje">Aktualizacje</a><a href="admin/">Panel autora</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">OFICJALNA STRONA GRY</p>
-        <h1>Wskakuj na hulajnogę.<br><span>Ruszaj po rekord!</span></h1>
-        <p class="intro">Zbieraj monety, ulepszaj swoją hulajnogę i sprawdzaj, jak daleko zajedziesz. Tu znajdziesz najnowszą wersję gry i informacje o aktualizacjach.</p>
-        <div class="actions">
-          <a class="button primary" id="download" href="#" rel="nofollow">Pobierz na Androida <span>↓</span></a>
-          <a class="button secondary" href="#aktualizacje">Zobacz aktualizacje</a>
-        </div>
-        <p class="small" id="download-note">Przygotowujemy informacje o najnowszej wersji…</p>
-      </div>
-      <div class="game-card" aria-label="Hulajnoga Rush">
-        <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-        <div class="track"></div><div class="scooter">🛴</div>
-        <div class="coin coin-one">●</div><div class="coin coin-two">●</div>
-        <div class="card-label">READY, SET, RUSH!</div>
-      </div>
-    </section>
-    <section class="stats">
-      <div><strong id="version">—</strong><span>Aktualna wersja</span></div>
-      <div><strong>Android</strong><span>Platforma gry</span></div>
-      <div><strong>KacpereQ</strong><span>Twórca</span></div>
-    </section>
-    <section class="content-section" id="funkcje">
-      <p class="eyebrow">POZNAJ GRĘ</p><h2>Jeszcze jeden przejazd!</h2>
-      <div class="feature-grid">
-        <article><span>🪙</span><h3>Zbieraj monety</h3><p>Zdobywaj monety podczas jazdy i rozwijaj swój sprzęt.</p></article>
-        <article><span>🛠️</span><h3>Ulepszaj hulajnogę</h3><p>Rozwijaj podzespoły i dopasuj hulajnogę do swojego stylu.</p></article>
-        <article><span>🏁</span><h3>Ruszaj do wyścigu</h3><p>Sprawdź swoje umiejętności i walcz o jak najlepszy wynik.</p></article>
-      </div>
-    </section>
-    <section class="content-section updates" id="aktualizacje">
-      <p class="eyebrow">CO NOWEGO?</p><h2>Aktualizacje gry</h2>
-      <div id="release-list" class="release-list"><p class="muted">Ładowanie informacji o aktualizacjach…</p></div>
-    </section>
-  </main>
-  <footer><span>© <span id="year"></span> KacpereQ · Hulajnoga Rush</span><span>Oficjalna strona gry</span></footer>
-  <script src="app.js"></script>
+
+<header>
+  <div class="logo">HULAJNOGA <span>RUSH</span></div>
+  <nav>
+    <a href="#gra">O grze</a>
+    <a href="#aktualizacje">Aktualizacje</a>
+    <a href="admin/">Panel autora</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="gra">
+  <div class="hero-content">
+    <div class="label">OFICJALNA STRONA GRY</div>
+    <h1>Wskakuj na hulajnogę.<br><span>Ruszaj po rekord!</span></h1>
+    <p class="description">
+      Zbieraj monety, ulepszaj swoją hulajnogę
+      i sprawdzaj, jak daleko zajedziesz!
+    </p>
+
+    <div class="buttons">
+      <a class="button primary"
+         href="https://github.com/blackhawk6767/hulajnoga-rush/releases/latest/download/Hulajnoga-Rush.apk"
+         target="_blank"
+         rel="noopener">
+         POBIERZ APK ↓
+      </a>
+
+      <a class="button secondary" href="#aktualizacje">
+        AKTUALIZACJE
+      </a>
+    </div>
+
+    <p class="description">Android · Aktualna wersja: 1.0.0</p>
+  </div>
+
+  <div class="game-card">🛴</div>
+</section>
+
+<div class="stats">
+  <div><strong>1.0.0</strong><span>Wersja testowa</span></div>
+  <div><strong>Android</strong><span>Platforma</span></div>
+  <div><strong>KacpereQ</strong><span>Twórca</span></div>
+</div>
+
+<section class="content">
+  <h2>Poznaj grę!</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>🪙 Zbieraj monety</h3>
+      <p>Zdobywaj monety podczas jazdy.</p>
+    </article>
+    <article class="card">
+      <h3>🛠️ Ulepszaj</h3>
+      <p>Rozwijaj swoją hulajnogę.</p>
+    </article>
+    <article class="card">
+      <h3>🏁 Wygrywaj</h3>
+      <p>Walcz o jak najlepszy wynik.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content" id="aktualizacje">
+  <h2>Aktualizacje</h2>
+  <article class="release">
+    <h3>Wersja 1.0.0</h3>
+    <p>Pierwsze wydanie testowe Hulajnoga Rush.</p>
+  </article>
+</section>
+</main>
+
+<footer>
+  © 2026 KacpereQ · Hulajnoga Rush
+</footer>
+
 </body>
 </html>
+```
