@@ -1,15 +1,21 @@
 ```javascript
 const fallback = {
-    version: "1.1.3",
+    version: "1.1.4",
     date: "13.12.2026",
-    download_url: "https://github.com/blackhawk6767/hulajnoga-rush/releases/download/1.1.3/Hulajnoga-Rush.apk",
-    notes: "Aktualizacja Hulajnoga Rush 1.1.3!",
+    download_url: "https://github.com/blackhawk6767/hulajnoga-rush/releases/download/1.1.4/Hulajnoga-Rush.apk",
+    notes: "Aktualizacja Hulajnoga Rush 1.1.4!",
     history: [
+        {
+            version: "1.1.4",
+            date: "13.12.2026",
+            title: "Aktualizacja 1.1.4",
+            notes: "Najnowsza wersja Hulajnoga Rush."
+        },
         {
             version: "1.1.3",
             date: "13.12.2026",
             title: "Aktualizacja 1.1.3",
-            notes: "Najnowsza wersja Hulajnoga Rush."
+            notes: "Poprawki gry."
         },
         {
             version: "1.1.2",
