@@ -1,97 +1,105 @@
 ```javascript
-const fallback = {
-  version: "1.0.0",
-  date: "13.12.2026",
-  download_url: "https://github.com/blackhawk6767/hulajnoga-rush/releases/latest/download/Hulajnoga-Rush.apk",
-  notes: "Pierwsze wydanie gry Hulajnoga Rush.",
-  history: [
-    {
-      version: "1.0.0",
-      date: "13.12.2026",
-      title: "Pierwsze wydanie",
-      notes: "Start gry Hulajnoga Rush. Kolejne aktualizacje będą pojawiać się tutaj."
-    }
-  ]
+const DEFAULT_RELEASE = {
+    version: "1.1.1",
+    date: "13.12.2026",
+    notes: "Nowa wersja Hulajnoga Rush!",
+    downloadUrl: "https://github.com/blackhawk6767/hulajnoga-rush/releases/download/1.1.1/Hulajnoga-Rush.apk"
 };
 
-document.getElementById("year").textContent = new Date().getFullYear();
+async function loadGame() {
+    const versionElement = document.getElementById("version");
+    const downloadButton = document.getElementById("download");
+    const downloadNote = document.getElementById("download-note");
+    const releaseList = document.getElementById("release-list");
+    const yearElement = document.getElementById("year");
 
-async function loadReleases() {
-  let data = fallback;
-
-  try {
-    const response = await fetch("release.json?v=" + Date.now());
-
-    if (response.ok) {
-      data = await response.json();
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
-  } catch (error) {
-    console.log("Używam domyślnych informacji o grze.");
-  }
 
-  const version = data.version || fallback.version;
-  const date = data.date || fallback.date;
-  const downloadUrl =
-    data.download_url ||
-    data.downloadUrl ||
-    fallback.download_url;
+    let release = DEFAULT_RELEASE;
 
-  document.getElementById("version").textContent = version;
+    try {
+        const response = await fetch("./release.json?v=" + Date.now(), {
+            cache: "no-store"
+        });
 
-  const btn = document.getElementById("download");
+        if (response.ok) {
+            const data = await response.json();
 
-  if (btn) {
-    btn.href = downloadUrl;
-    btn.removeAttribute("download");
-    btn.setAttribute("target", "_blank");
-    btn.setAttribute("rel", "noopener");
-  }
-
-  document.getElementById("download-note").textContent =
-    "Wersja " + version + " · " + date;
-
-  const list = document.getElementById("release-list");
-
-  if (!list) return;
-
-  list.innerHTML = "";
-
-  const history = data.history || [
-    {
-      version: version,
-      date: date,
-      title: "Najnowsza wersja",
-      notes: data.notes || "Aktualizacja gry Hulajnoga Rush."
+            release = {
+                version: data.version || DEFAULT_RELEASE.version,
+                date: data.date || DEFAULT_RELEASE.date,
+                notes: data.notes || DEFAULT_RELEASE.notes,
+                downloadUrl:
+                    data.downloadUrl ||
+                    data.download_url ||
+                    DEFAULT_RELEASE.downloadUrl,
+                history: data.history
+            };
+        }
+    } catch (error) {
+        console.log("Nie udało się pobrać release.json. Używam ustawień domyślnych.");
     }
-  ];
 
-  history.forEach(item => {
-    const article = document.createElement("article");
-    article.className = "release";
+    if (versionElement) {
+        versionElement.textContent = release.version;
+    }
 
-    const top = document.createElement("div");
-    top.className = "release-top";
+    if (downloadButton) {
+        downloadButton.href = release.downloadUrl;
+        downloadButton.removeAttribute("download");
+        downloadButton.setAttribute("target", "_blank");
+        downloadButton.setAttribute("rel", "noopener noreferrer");
+    }
 
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = "Wersja " + (item.version || version);
+    if (downloadNote) {
+        downloadNote.textContent =
+            "Wersja " + release.version + " · " + release.date;
+    }
 
-    const time = document.createElement("time");
-    time.textContent = item.date || "";
+    if (releaseList) {
+        releaseList.innerHTML = "";
 
-    top.append(badge, time);
+        const history = release.history || [{
+            version: release.version,
+            date: release.date,
+            title: "Najnowsza aktualizacja",
+            notes: release.notes
+        }];
 
-    const title = document.createElement("h3");
-    title.textContent = item.title || "Aktualizacja";
+        history.forEach(item => {
+            const article = document.createElement("article");
+            article.className = "release";
 
-    const paragraph = document.createElement("p");
-    paragraph.textContent =
-      item.notes || "Szczegóły aktualizacji wkrótce.";
+            const top = document.createElement("div");
+            top.className = "release-top";
 
-    article.append(top, title, paragraph);
-    list.append(article);
-  });
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "Wersja " + item.version;
+
+            const date = document.createElement("time");
+            date.textContent = item.date || "";
+
+            top.appendChild(badge);
+            top.appendChild(date);
+
+            const title = document.createElement("h3");
+            title.textContent = item.title || "Aktualizacja";
+
+            const description = document.createElement("p");
+            description.textContent =
+                item.notes || "Aktualizacja gry Hulajnoga Rush.";
+
+            article.appendChild(top);
+            article.appendChild(title);
+            article.appendChild(description);
+
+            releaseList.appendChild(article);
+        });
+    }
 }
 
-loadReleases();
+document.addEventListener("DOMContentLoaded", loadGame);
 ```
