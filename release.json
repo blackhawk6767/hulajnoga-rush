@@ -1,14 +1,8 @@
 {
   "version": "1.0.0",
-  "date": "Wkrótce",
-  "download_url": "https://github.com/blackhawk6767/hulajnoga-rush/releases/latest/download/Hulajnoga-Rush.apk",
-  "notes": "Pierwsze wydanie gry Hulajnoga Rush.",
-  "history": [
-    {
-      "version": "1.0.0",
-      "date": "Wkrótce",
-      "title": "Pierwsze wydanie",
-      "notes": "Start gry Hulajnoga Rush. Kolejne aktualizacje będą pojawiać się tutaj."
-    }
-  ]
+  "notes": "Pierwsza wersja Hulajnoga Rush!",
+  "downloadUrl": "https://github.com/blackhawk6767/hulajnoga-rush/releases/latest/download/Hulajnoga-Rush.apk",
+  "date": "2026-12-13",
+  "test": true,
+  "fileName": "Hulajnoga-Rush.apk"
 }
