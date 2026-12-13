@@ -1,21 +1,27 @@
 ```javascript
 const fallback = {
-    version: "1.1.2",
+    version: "1.1.3",
     date: "13.12.2026",
-    download_url: "https://github.com/blackhawk6767/hulajnoga-rush/releases/download/1.1.2/Hulajnoga-Rush.apk",
-    notes: "Nowa wersja Hulajnoga Rush 1.1.2!",
+    download_url: "https://github.com/blackhawk6767/hulajnoga-rush/releases/download/1.1.3/Hulajnoga-Rush.apk",
+    notes: "Aktualizacja Hulajnoga Rush 1.1.3!",
     history: [
+        {
+            version: "1.1.3",
+            date: "13.12.2026",
+            title: "Aktualizacja 1.1.3",
+            notes: "Najnowsza wersja Hulajnoga Rush."
+        },
         {
             version: "1.1.2",
             date: "13.12.2026",
             title: "Aktualizacja 1.1.2",
-            notes: "Nowa wersja gry. Poprawiona instalacja i zgodność z telefonami Android."
+            notes: "Poprawki i zgodność z telefonami Android."
         },
         {
             version: "1.1.1",
             date: "13.12.2026",
             title: "Aktualizacja 1.1.1",
-            notes: "Poprawki i aktualizacja gry."
+            notes: "Poprawki gry."
         },
         {
             version: "1.0.0",
@@ -36,12 +42,14 @@ fetch("release.json")
     .catch(() => fallback)
     .then(data => {
         const version = data.version || fallback.version;
+        const downloadUrl =
+            data.download_url ||
+            data.downloadUrl ||
+            fallback.download_url;
 
         document.getElementById("version").textContent = version;
 
         const button = document.getElementById("download");
-        const downloadUrl = data.download_url || data.downloadUrl || fallback.download_url;
-
         button.href = downloadUrl;
         button.setAttribute("download", "Hulajnoga-Rush.apk");
 
