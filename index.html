@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b24">
+  <meta name="description" content="Oficjalna strona gry Hulajnoga Rush. Pobierz grę i sprawdzaj aktualizacje.">
+  <title>Hulajnoga Rush — oficjalna strona</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon">HR</span><span>HULAJNOGA <b>RUSH</b></span></a>
+    <nav><a href="#funkcje">O grze</a><a href="#aktualizacje">Aktualizacje</a><a href="admin/">Panel autora</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OFICJALNA STRONA GRY</p>
+        <h1>Wskakuj na hulajnogę.<br><span>Ruszaj po rekord!</span></h1>
+        <p class="intro">Zbieraj monety, ulepszaj swoją hulajnogę i sprawdzaj, jak daleko zajedziesz. Tu znajdziesz najnowszą wersję gry i informacje o aktualizacjach.</p>
+        <div class="actions">
+          <a class="button primary" id="download" href="#" rel="nofollow">Pobierz na Androida <span>↓</span></a>
+          <a class="button secondary" href="#aktualizacje">Zobacz aktualizacje</a>
+        </div>
+        <p class="small" id="download-note">Przygotowujemy informacje o najnowszej wersji…</p>
+      </div>
+      <div class="game-card" aria-label="Hulajnoga Rush">
+        <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="track"></div><div class="scooter">🛴</div>
+        <div class="coin coin-one">●</div><div class="coin coin-two">●</div>
+        <div class="card-label">READY, SET, RUSH!</div>
+      </div>
+    </section>
+    <section class="stats">
+      <div><strong id="version">—</strong><span>Aktualna wersja</span></div>
+      <div><strong>Android</strong><span>Platforma gry</span></div>
+      <div><strong>KacpereQ</strong><span>Twórca</span></div>
+    </section>
+    <section class="content-section" id="funkcje">
+      <p class="eyebrow">POZNAJ GRĘ</p><h2>Jeszcze jeden przejazd!</h2>
+      <div class="feature-grid">
+        <article><span>🪙</span><h3>Zbieraj monety</h3><p>Zdobywaj monety podczas jazdy i rozwijaj swój sprzęt.</p></article>
+        <article><span>🛠️</span><h3>Ulepszaj hulajnogę</h3><p>Rozwijaj podzespoły i dopasuj hulajnogę do swojego stylu.</p></article>
+        <article><span>🏁</span><h3>Ruszaj do wyścigu</h3><p>Sprawdź swoje umiejętności i walcz o jak najlepszy wynik.</p></article>
+      </div>
+    </section>
+    <section class="content-section updates" id="aktualizacje">
+      <p class="eyebrow">CO NOWEGO?</p><h2>Aktualizacje gry</h2>
+      <div id="release-list" class="release-list"><p class="muted">Ładowanie informacji o aktualizacjach…</p></div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> KacpereQ · Hulajnoga Rush</span><span>Oficjalna strona gry</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
